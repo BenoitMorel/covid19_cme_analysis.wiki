@@ -44,3 +44,10 @@ Remember that the files that should be uploaded in the google drive or that are 
 ## Adding a software in the pipeline
 
 Make sure to update the `setup.sh` script to automatically install your tool. Also, add a variable in `scripts/common.py` with the path to your tool executable. 
+
+## Troubleshooting
+
+* We often get issues with file permissions. If you don't have permissions to overwrite a file, please ask Pierre or the owner of the file to chmod it. (We really need a solution for this).
+* Pulling the repository on fast (our shared file system) might not work. In this case, ask Benoit to pull.
+
+
