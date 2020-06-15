@@ -1,4 +1,4 @@
-# Developpers guide
+# Developer's guide
 
 ## Git repository
 
