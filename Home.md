@@ -28,10 +28,11 @@ For instance, to access the set of plausible trees of the 5th May snapshot and g
 
 
 ## Running a step of the pipeline
+The first step is to run `./pipeline/0_get_data.py`, which takes as its argument either a local path to your raw sequences (for example as downloaded from GISAID), or alternatively a Google Drive link to a shared file containing the same. This input file can be either a fasta or a gzipped fasta file. This first script will set up a folder structure under `workdir/`, named by the version string (the date of when the script is run, plus a unique number) and place the input file there.
 
-Each step of the pipeline (except for the first one, I'll let Pierre explain how this one works) is a python executable that takes as arguments a version and a dataset. For instance: `./pipeline/9_mptp_on_all_trees.py 2020-05-05_00 smsan`
+All subsequent steps in the pipeline are python executables that take as arguments the version string and a dataset identifier. For instance: `./pipeline/9_mptp_on_all_trees.py 2020-05-05_00 smsan`
 
-(Unofficial alternative syntax: `./pipeline/9_mptp_on_all_trees.py work_dir/2020-05-05_00/smsan/`
+(Unofficial alternative syntax: `./pipeline/9_mptp_on_all_trees.py work_dir/2020-05-05_00/smsan/`)
 
 
 
