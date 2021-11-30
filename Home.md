@@ -1,6 +1,8 @@
 Welcome to our wiki!
 
-This page describes the phylogenetic pipeline we setup to analyze COVID data in our publication (https://academic.oup.com/mbe/article/38/5/1777/6030946)
+This page describes the phylogenetic pipeline we setup to analyze COVID data in our publication (https://academic.oup.com/mbe/article/38/5/1777/6030946).
+
+Please note that this is not a released tool and that it is not particularly user-friendly. We have developed it to show that covid phylogenetic analyzis is difficult and to experiment with potential solutions (such as tree thinning), and we have made it available for transparency. If you want to use it, please make sure that it is really relevant for your purpose.
 
 
 ## Git repository
