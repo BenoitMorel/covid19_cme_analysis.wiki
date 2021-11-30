@@ -38,7 +38,7 @@ For instance, to access the set of plausible trees of the 5th May snapshot and g
 ## Running a step of the pipeline
 The first step is to run `./pipeline/0_get_data.py`, which takes as its argument either a local path to your raw sequences (for example as downloaded from GISAID), or alternatively a Google Drive link to a shared file containing the same. This input file can be either a fasta or a gzipped fasta file. This first script will set up a folder structure under `workdir/`, named by the version string (the date of when the script is run, plus a unique number) and place the input file there.
 
-Note that the sequences should come from GISAID or have the same format: for instance, the taxon names should look like `hCoV-19/Australia/NSW14/2021|EPI_ISL_413500|2020-02-01`.
+Note that the sequences should come from GISAID or have the same format: for instance, the taxon names should look like `hCoV-19/Australia/NSW14/2021|EPI_ISL_413500|2020-02-01`. In addition, the file `config/outgroups.txt` should contain at least one taxa that is in the input dataset.
 
 All subsequent steps in the pipeline are python executables that take as arguments the version string and a snapshot identifier. For instance: `./pipeline/9_mptp_on_all_trees.py 2020-05-05_00 smsan`
 
@@ -48,7 +48,15 @@ Alternative syntax: `./pipeline/9_mptp_on_all_trees.py work_dir/2020-05-05_00/sm
 
 
 * **1_preprocess_data.py**: Prepares the data for a given snapshot and a given version.
-* **2_pargenes.py.py**: Runs Pargenes, which generate maximum likelihood and bootstrap trees with RAxML-NG
+* **2_pargenes.py**: Runs Pargenes, which generate maximum likelihood and bootstrap trees with RAxML-NG. Depends on step 1 (unless this version was generated via tree thinning).
+* **3_export_pargenes_results.py**: Runs Pargenes, which generate maximum likelihood and bootstrap trees with RAxML-NG. Depends on step 2.
+* **4_mptp.py **: Performs species tree delimitation on the maximum likelihood tree. Depends on step 3.
+* **5_epa_outgroup_rooting.py**: Performs phylogenetic placement of the outgroups into the maximum likelihood tree with EPA-NG. Depends on step 3.
+* **6_root_digger_rooting.py**: Infers the root of the phylogenetic tree without outgroup with RootDigger. Depends on step 3.
+* **7_iqtree_tests.py**: Performs statistical tests to extract a set of plausible tree from the set of maximum likelihood trees inferred with ParGenes. Depends on step 3.
+* **8_tree_thinning.py**: Applies tree thinning, that is, generates a new alignment with less sequences in order to obtain a more reliable. Warning: you need to run `pipeline/extract_thinned_dataset.py` to extract two new versions of this snapshot (one for each tree thinning technique, see our paper). This new version should have less sequences than the original version. You can then restart the pipeline on this new (and lighter) version of the snapshot, starting from step 2 (skip step 1).
+* **9_mptp_on_all_trees.py**: Runs species tree delimitation on all plausible trees. Depends on step 7.
+
 
 
 ## Adding a step in the pipeline
