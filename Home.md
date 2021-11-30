@@ -1,11 +1,12 @@
 Welcome to our wiki!
 
-This page describes the phylogenetic pipeline we setup to analyze COVID data in our publication (TODO: LINK TO THE PAPER)
+This page describes the phylogenetic pipeline we setup to analyze COVID data in our publication (https://academic.oup.com/mbe/article/38/5/1777/6030946)
+
 
 ## Git repository
 
 The main elements in the git repository are:
-* The installation script `setup.sh`: automatically clones and installs all the dependencies
+* The installation script `setup.sh`: automatically clones and installs all the dependencies. This step can take quite some time because we need to compile a lot of tools.
 * The `scripts` directory: contains all helpers used in the pipeline. Most general ones are `common.py` `util.py`. The scripts typically call the different software (raxml-ng, epa-ng etc.) and manipulate their inputs and outputs.
 * The `pipeline` directory: contains each step of the pipeline. A step is a short python executable that calls helpers from the `scripts` directory. 
 
